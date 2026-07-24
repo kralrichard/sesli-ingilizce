@@ -57,6 +57,15 @@ h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-backgro
 .opt .badge.mid{background:rgba(91,140,255,.15);color:var(--acc)}
 .opt .badge.low{background:rgba(245,158,11,.13);color:var(--warn)}
 
+.opt .t{display:flex;flex-direction:column;gap:2px}
+.opt .en{line-height:1.3}
+.opt .tr{color:var(--dim);font-size:13px;line-height:1.3}
+.opt .tr:empty{display:none}
+.mean{background:rgba(91,140,255,.08);border:1px solid rgba(91,140,255,.2);border-radius:12px;
+  padding:10px 12px;margin:8px 0 10px;font-size:15px;line-height:1.5}
+.mean b{font-size:17px}
+.mean .dim{color:var(--dim2);font-size:13px}
+.wordtr{color:var(--acc);font-size:13px;min-height:18px;margin:-6px 0 10px}
 .picked{font-size:25px;line-height:1.4;font-weight:600;margin:2px 0 4px}
 .picked b{cursor:pointer;border-bottom:2px dotted rgba(255,255,255,.18);font-weight:600}
 .picked b:hover,.picked b.on{color:var(--acc);border-color:var(--acc)}
@@ -137,7 +146,9 @@ footer{text-align:center;color:var(--dim2);font-size:11px;padding:24px 16px 0;li
   <div class="card hide" id="detail">
     <h2>✅ Seçilen cümle</h2>
     <div class="picked" id="picked"></div>
-    <p class="hint">Tek bir kelimenin telaffuzu için üstüne dokun.</p>
+    <div class="mean" id="mean"></div>
+    <div class="wordtr" id="wordtr"></div>
+    <p class="hint">Tek bir kelimeye dokun: telaffuzunu duyar, Türkçesini görürsün.</p>
     <div class="btns">
       <button class="btn pri" id="speak">🔊 Telaffuz</button>
       <button class="btn" id="speakSlow">🐢 Yavaş dinle</button>
@@ -171,8 +182,11 @@ footer{text-align:center;color:var(--dim2);font-size:11px;padding:24px 16px 0;li
   </details>
 
   <footer>
-    130.346 kelime · sesten en yakın eşleşme cihazında hesaplanır<br>
-    🎬 PlayPhrase.me · 🗣️ YouGlish · 🔊 cihaz sesi
+    130.346 kelime · 60.010 Türkçe cümle karşılığı · 33.149 kelime anlamı<br>
+    eşleştirme tamamen cihazında hesaplanır<br>
+    🎬 PlayPhrase.me · 🗣️ YouGlish · 🔊 cihaz sesi<br>
+    Cümle çevirileri: <a href="https://tatoeba.org" target="_blank" rel="noopener" style="color:var(--dim)">Tatoeba</a> (CC-BY 2.0 FR) ·
+    kelime anlamları: <a href="https://freedict.org" target="_blank" rel="noopener" style="color:var(--dim)">FreeDict</a> eng-tur (GPL-2.0)
   </footer>
 </div>
 
@@ -382,6 +396,36 @@ function buildIndex(done){
     }
   })();
 }
+/* ---- Türkçe anlam (tr.js sonradan, arka planda yüklenir) ---- */
+let TRS=null,TRW=null;
+const trKey=s=>s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function loadTR(){
+  const s=document.createElement('script');
+  s.src='tr.js';
+  s.onload=()=>{
+    TRS=new Map(); TRW=new Map();
+    (window.TRS||'').split('\n').forEach(l=>{ const i=l.indexOf('|'); if(i>0) TRS.set(l.slice(0,i),l.slice(i+1)); });
+    (window.TRW||'').split('\n').forEach(l=>{ const i=l.indexOf('|'); if(i>0) TRW.set(l.slice(0,i),l.slice(i+1)); });
+    window.TRS=window.TRW=null;              // ham metni bellekten bırak
+    if(current) showMeaning(current);
+    // sözlük geldiğinde listeyi yeniden hesapla: artık gerçek cümleler öne çıkabilir
+    if(lastText&&!$('optsCard').classList.contains('hide')) render(analyze(lastText),lastRaw);
+  };
+  document.head.appendChild(s);
+}
+/* cümlenin tam çevirisi (varsa) */
+function trSentence(t){ return TRS?TRS.get(trKey(t))||null:null; }
+/* kelime kelime karşılık */
+function trGloss(t){
+  if(!TRW) return null;
+  const out=[];
+  for(const w of trKey(t).split(' ')){
+    const g=TRW.get(w)||TRW.get(w.replace(/s$/,''))||TRW.get(w.replace(/ing$/,''))||TRW.get(w.replace(/ed$/,''));
+    if(g) out.push(w+' = '+g.split(',').slice(0,2).join(','));
+  }
+  return out.length?out.join(' · '):null;
+}
+
 /* ikili kelime bonusu: "where are" gibi doğal ikililer öne çıkar */
 function bonus(a,b){
   if(!a) return 0;
@@ -457,7 +501,9 @@ function segMatches(tok,k,deep){
   return res;
 }
 
+let lastText='';
 function analyze(text){
+  lastText=text;
   const toks=text.toLowerCase().replace(/[^a-zçğıöşü'\s]/g,' ').split(/\s+/).filter(Boolean).slice(0,14);
   if(!toks.length) return [];
   const n=toks.length;
@@ -485,12 +531,16 @@ function analyze(text){
   }
   let fin=H[n]||[];
   if(!fin.length) return [{text:toks.join(' '),fit:5}];
+  /* Sözlükte gerçek bir Türkçe karşılığı olan dizilim, gerçekten kurulan
+     bir cümledir — anlamsız eşdeğerlerinin önüne geçsin. */
+  if(TRS) for(const h of fin) if(TRS.has(trKey(h.ws.join(' ')))) h.cost-=.5;
   fin.sort((a,b)=>a.cost-b.cost);
+  // aynı cümlenin yazım varyantları ("dont" / "don't") tek seçenek sayılır
   const seen=new Set(),cands=[];
   for(const h of fin){
-    const t=h.ws.join(' ');
-    if(seen.has(t)) continue;
-    seen.add(t); cands.push(h);
+    const key=h.ws.join(' ').replace(/'/g,'').toLowerCase();
+    if(seen.has(key)) continue;
+    seen.add(key); cands.push(h);
     if(cands.length===5) break;
   }
   return cands.map(c=>({
@@ -504,6 +554,22 @@ function analyze(text){
    ============================================================ */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let recog=null,want=false,heardBuf='',gotAny=false,lastRaw=[],restarts=0;
+let finals=[],prevText='';                 // finals: bu oturumun sonuçları, prevText: önceki oturumlardan biriken
+
+/* Arka arkaya tekrarlanan aynı kelime/kelime öbeklerini teke indirir:
+   "hello hello hello" → "hello",  "how are you how are you" → "how are you" */
+function noRepeat(t){
+  const w=t.split(/\s+/).filter(Boolean);
+  for(let len=1;len<=4;len++){
+    for(let i=0;i+2*len<=w.length;){
+      const a=w.slice(i,i+len).join(' ').toLowerCase();
+      let j=i+len;
+      while(j+len<=w.length && w.slice(j,j+len).join(' ').toLowerCase()===a) j+=len;
+      if(j>i+len) w.splice(i+len,j-i-len); else i++;
+    }
+  }
+  return w.join(' ');
+}
 let stream=null,mediaRec=null,chunks=[],myURL=null,audioCtx=null,raf=null,testing=false;
 
 const levels=$('levels'); for(let i=0;i<9;i++) levels.appendChild(document.createElement('i'));
@@ -518,6 +584,7 @@ function start(){
   clrErr(); $('info').classList.add('hide');
   $('optsCard').classList.add('hide'); $('detail').classList.add('hide');
   heardBuf=''; gotAny=false; $('heard').textContent='';
+  finals=[]; prevText='';
   want=true; restarts=0;
   launch();
   // Kendi sesini kaydetmek ikinci bir mikrofon akışı açar; bazı cihazlarda
@@ -535,14 +602,18 @@ function launch(){
     $('status').className='status live';
     $('status').textContent='🔴 Dinliyorum… konuşmayı bitirince tekrar bas';
   };
+  /* Sonuçlar oturum içindeki sıra numarasına YAZILIR (eklenmez).
+     Tarayıcı aynı sonucu yeniden gönderdiğinde veya tanıma kendini yeniden
+     başlattığında cümlenin 2-3 kez tekrarlanmasını bu önler. */
   recog.onresult=e=>{
     let interim='';
     for(let i=e.resultIndex;i<e.results.length;i++){
       const r=e.results[i];
-      if(r.isFinal){ heardBuf=(heardBuf+' '+r[0].transcript).trim(); gotAny=true; }
+      if(r.isFinal){ finals[i]=r[0].transcript.trim(); gotAny=true; }
       else interim+=r[0].transcript;
     }
-    const shown=(heardBuf+' '+interim).trim();
+    heardBuf=noRepeat((prevText+' '+finals.filter(Boolean).join(' ')).trim());
+    const shown=noRepeat((heardBuf+' '+interim).trim());
     if(shown) $('heard').textContent='duyduğum: “'+shown+'”';
     if(heardBuf){ lastRaw=$('ear').value.startsWith('en')?lastAlts(e):[]; render(analyze(heardBuf),lastRaw); }
   };
@@ -562,7 +633,12 @@ function launch(){
   };
   recog.onend=()=>{
     // sürekli mod tarayıcıda kendiliğinden kapanır; kullanıcı durdurmadıysa geri başlat
-    if(want&&(gotAny||++restarts<8)){ setTimeout(()=>{ if(want){ try{recog.start()}catch(_){ } } },250); return; }
+    if(want&&(gotAny||++restarts<8)){
+      // oturumu kapat: sonuçları biriken metne taşı, yeni oturum sıfırdan saysın
+      prevText=noRepeat((prevText+' '+finals.filter(Boolean).join(' ')).trim());
+      finals=[];
+      setTimeout(()=>{ if(want){ try{recog.start()}catch(_){ } } },250); return;
+    }
     want=false; finish();
   };
   try{ recog.start(); }catch(_){ }
@@ -650,12 +726,23 @@ function render(cands,rawAlts){
     const b=document.createElement('button'); b.className='opt';
     const cls=c.raw?'best':c.fit>=70?'mid':'low';
     const lab=c.raw?'tanınan':(c.fit>=70?'%'+c.fit+' uyum':'%'+c.fit+' yakın');
-    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="badge '+cls+'">'+lab+'</span>';
-    b.querySelector('.t').textContent=c.text;
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"><span class="en"></span><span class="tr"></span></span>'+
+                '<span class="badge '+cls+'">'+lab+'</span>';
+    b.querySelector('.en').textContent=c.text;
     b.onclick=()=>pick(c.text);
     box.appendChild(b);
   });
   $('optsCard').classList.remove('hide');
+  paintOptMeanings();
+}
+/* seçeneklerin altına Türkçe karşılığını yazar — doğru olanı seçmeyi kolaylaştırır */
+function paintOptMeanings(){
+  document.querySelectorAll('#opts .opt').forEach(b=>{
+    const en=b.querySelector('.en'),tr=b.querySelector('.tr');
+    if(!en||!tr) return;
+    const m=trSentence(en.textContent);
+    tr.textContent=m||'';
+  });
 }
 
 let current='';
@@ -665,16 +752,33 @@ function pick(text){
   text.split(/(\s+)/).forEach(part=>{
     if(!part.trim()){ p.appendChild(document.createTextNode(part)); return; }
     const w=document.createElement('b'); w.textContent=part;
-    w.onclick=()=>{ speak(part.replace(/[^A-Za-z'-]/g,''),1); w.classList.add('on'); setTimeout(()=>w.classList.remove('on'),600); };
+    w.onclick=()=>{
+      const bare=part.replace(/[^A-Za-z'-]/g,'');
+      speak(bare,1); w.classList.add('on'); setTimeout(()=>w.classList.remove('on'),600);
+      const g=trGloss(bare);
+      $('wordtr').textContent=g?'🇹🇷 '+g:'';
+    };
     p.appendChild(w);
   });
+  $('wordtr').textContent='';
   const q=encodeURIComponent(text.replace(/[.?!,]+$/,''));
   $('film').href='https://www.playphrase.me/#/search?q='+q;
   $('youglish').href='https://youglish.com/pronounce/'+q+'/'+($('ear').value==='en-GB'?'uk':'us');
   $('detail').classList.remove('hide');
+  showMeaning(text);
   $('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
   addHist(text); speak(text,1);
 }
+function showMeaning(text){
+  const box=$('mean');
+  if(!TRS){ box.innerHTML='<span class="dim">Türkçe karşılıklar yükleniyor…</span>'; return; }
+  const s=trSentence(text);
+  if(s){ box.innerHTML='<b>🇹🇷 '+esc(s)+'</b>'; return; }
+  const g=trGloss(text);
+  box.innerHTML=g?'<span class="dim">kelime kelime:</span> '+esc(g)
+                 :'<span class="dim">Bu cümlenin hazır çevirisi yok — kelimelere dokunarak anlamlarına bakabilirsin.</span>';
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 let voices=[];
 const loadV=()=>voices=speechSynthesis.getVoices()||[];
@@ -753,6 +857,7 @@ buildIndex(n=>{
   ready=true;
   $('loading').classList.add('hide');
   $('mic').disabled=false;
+  loadTR();                       // Türkçe karşılıklar arka planda yüklenir, uygulama beklemez
   $('status').textContent='Mikrofona bas ve konuş — İngilizceyi bozsan da olur 🙂';
   if(!SR) showErr('⚠️ Bu tarayıcı konuşma tanımayı desteklemiyor (Chrome/Edge gerekir). Yine de aşağıdaki kutuya <b>duyduğun gibi yazarak</b> her şeyi kullanabilirsin.');
 });

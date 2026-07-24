@@ -16,9 +16,15 @@ Canlı: https://kralrichard.github.io/sesli-ingilizce/
    `th↔d` 0.15, `v↔w` 0, `s↔z` 0.15, `t↔d` 0.3 … Ağırlıklı Damerau-Levenshtein ile en yakın kelimeler bulunur.
 3. **Bağlam** — 60.000 ikili kelime (bigram) modeli, "where **are** you" ile "where **or** you"
    arasında doğru olanı seçer. Kelime sınırları da düzeltilir (Viterbi ışın araması).
-4. **Sonuç** — en iyi 5 cümle, ses uyumu yüzdesiyle listelenir.
+4. **Gerçek cümle kontrolü** — bir dizilimin Türkçe karşılığı sözlükte varsa o gerçekten kurulan bir
+   cümledir; sıralamada öne alınır. "For use the toilet" değil, **"Where is the toilet"** kazanır.
+5. **Sonuç** — en iyi 5 cümle, Türkçe anlamlarıyla birlikte listelenir.
 
-Ölçüm (22 Türkçe-yazımlı test cümlesi): **1. seçenek %59 doğru, 5 seçenek içinde %100 doğru**, ilk sorgu ~200 ms.
+Seçtiğin cümlede: tam Türkçe çevirisi (varsa), yoksa kelime kelime karşılıklar; kelimeye dokununca
+o kelimenin okunuşu + Türkçesi.
+
+Ölçüm (motorun hiç görmediği 20 Türkçe-yazımlı cümle): **1. seçenek 15/20 doğru, 5 seçenek içinde 17/20**,
+ilk sorgu ~220 ms, tekrarı önbellekten anında.
 
 ## Kelime eklemek
 
@@ -48,7 +54,19 @@ eşitlikte kazanır. Sık kullanılacak bir kelimeyi listenin başlarına, nadir
 | `index.html` | Tüm uygulama: arayüz, ses tanıma, fonetik motor |
 | `words.js` | 130.346 kelime, sıklık sırasında (Norvig frekans listesi ∩ dwyl/english-words) |
 | `bigrams.js` | 60.000 ikili kelime, sıklık sırasında (Norvig count_2w) |
+| `tr.js` | 60.010 cümle çevirisi + 33.149 kelime anlamı — **sonradan, arka planda yüklenir** |
+
+`tr.js` 3,5 MB'tır (sıkıştırılmış ~1,3 MB) ve uygulama açıldıktan *sonra* yüklenir; o gelene kadar
+uygulama zaten çalışır, Türkçe karşılıklar birkaç saniye içinde belirir.
 
 Bağımlılık yok, derleme yok — `index.html` dosyasını açman yeterli.
 Konuşma tanıma için **Chrome / Edge / Android Chrome** ve internet gerekir; desteklenmeyen tarayıcıda
 metin kutusuna duyduğun gibi yazarak (örn. "vır ar yu from") aynı sonucu alırsın.
+
+## Kaynaklar ve lisanslar
+
+- Cümle çevirileri: [Tatoeba](https://tatoeba.org) — CC-BY 2.0 (France)
+- Kelime anlamları: [FreeDict](https://freedict.org) `eng-tur` 0.3 — GPL-2.0 (sık kullanılan
+  ~150 kelimenin karşılığı elle düzeltildi; sözlük "i = fusel oil" gibi karşılıklar veriyordu)
+- Kelime ve ikili frekansları: [Norvig ngrams](https://norvig.com/ngrams/) ·
+  kelime listesi: [dwyl/english-words](https://github.com/dwyl/english-words)
