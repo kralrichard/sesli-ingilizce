@@ -7,100 +7,87 @@
 <title>Sesli İngilizce — Şunu mu demek istediniz?</title>
 <style>
 :root{
-  --bg:#0b0f1a; --bg2:#111827; --card:#151d2e; --card2:#1b2436;
-  --line:#243049; --txt:#e8edf7; --dim:#93a2bd; --dim2:#6b7a95;
+  --bg:#0b0f1a; --card:#151d2e; --card2:#1b2436; --line:#243049;
+  --txt:#e8edf7; --dim:#93a2bd; --dim2:#6b7a95;
   --acc:#5b8cff; --acc2:#8b5cf6; --ok:#22c55e; --warn:#f59e0b; --red:#ef4444;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:radial-gradient(1200px 600px at 50% -10%,#1a2440 0%,var(--bg) 60%);
-  color:var(--txt);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
-  min-height:100vh; padding:0 0 40px;
+  color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  min-height:100vh;padding:0 0 40px
 }
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-
-header{padding:22px 0 10px;text-align:center}
-h1{margin:0;font-size:22px;letter-spacing:.3px}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 6px;text-align:center}
+h1{margin:0;font-size:22px}
 h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin:6px 0 0;color:var(--dim);font-size:13px}
+.sub{margin:6px 0 0;color:var(--dim);font-size:13px;line-height:1.5}
 
-/* --- mic --- */
-.micbox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 0 10px}
-.mic{
-  width:112px;height:112px;border-radius:50%;border:none;cursor:pointer;
-  background:linear-gradient(145deg,var(--acc),var(--acc2));
-  color:#fff;font-size:44px;display:grid;place-items:center;
-  box-shadow:0 10px 34px rgba(91,140,255,.35);transition:transform .15s, box-shadow .2s;
-  position:relative
-}
+/* mic */
+.micbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 6px}
+.mic{width:112px;height:112px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(145deg,var(--acc),var(--acc2));color:#fff;font-size:44px;
+  display:grid;place-items:center;box-shadow:0 10px 34px rgba(91,140,255,.35);
+  transition:transform .15s;position:relative}
 .mic:active{transform:scale(.94)}
 .mic.rec{background:linear-gradient(145deg,#ef4444,#f97316);box-shadow:0 10px 40px rgba(239,68,68,.5)}
-.mic.rec::after{
-  content:"";position:absolute;inset:-10px;border-radius:50%;
-  border:3px solid rgba(239,68,68,.5);animation:pulse 1.3s infinite
-}
+.mic.rec::after{content:"";position:absolute;inset:-10px;border-radius:50%;
+  border:3px solid rgba(239,68,68,.5);animation:pulse 1.3s infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-.mic:disabled{opacity:.45;cursor:not-allowed}
-.status{color:var(--dim);font-size:14px;min-height:20px;text-align:center}
-.status.live{color:#ff8f8f}
+.mic:disabled{opacity:.4;cursor:not-allowed}
+.levels{display:flex;gap:3px;align-items:flex-end;height:28px}
+.levels i{width:5px;background:var(--dim2);border-radius:3px;height:4px;transition:height .07s,background .2s}
+.levels.on i{background:var(--ok)}
+.status{color:var(--dim);font-size:14px;min-height:22px;text-align:center;line-height:1.5;padding:0 8px}
+.status.live{color:#ff9c9c}
+.heard{color:var(--warn);font-size:15px;text-align:center;min-height:20px;font-style:italic}
 
-.levels{display:flex;gap:3px;align-items:flex-end;height:26px}
-.levels i{width:4px;background:var(--acc);border-radius:2px;height:4px;transition:height .08s}
-
-/* --- cards --- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
-.card h2{margin:0 0 12px;font-size:15px;color:var(--dim);font-weight:600;display:flex;align-items:center;gap:8px}
-
-.opt{
-  width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);
-  border-radius:14px;padding:13px 14px;margin-bottom:9px;color:var(--txt);
-  font-size:16px;cursor:pointer;transition:.15s;display:flex;gap:11px;align-items:center
-}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--dim);font-weight:600}
+.opt{width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-bottom:9px;color:var(--txt);font-size:17px;cursor:pointer;
+  transition:.15s;display:flex;gap:11px;align-items:center}
 .opt:hover{border-color:var(--acc);transform:translateY(-1px)}
-.opt .n{
-  flex:0 0 26px;height:26px;border-radius:8px;background:rgba(91,140,255,.15);
-  color:var(--acc);display:grid;place-items:center;font-size:13px;font-weight:700
-}
+.opt .n{flex:0 0 26px;height:26px;border-radius:8px;background:rgba(91,140,255,.15);color:var(--acc);
+  display:grid;place-items:center;font-size:13px;font-weight:700}
 .opt .t{flex:1;line-height:1.35}
 .opt .badge{font-size:10px;padding:3px 7px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--dim2);white-space:nowrap}
 .opt .badge.best{background:rgba(34,197,94,.15);color:var(--ok)}
-.opt .badge.sim{background:rgba(245,158,11,.13);color:var(--warn)}
+.opt .badge.mid{background:rgba(91,140,255,.15);color:var(--acc)}
+.opt .badge.low{background:rgba(245,158,11,.13);color:var(--warn)}
 
-/* --- detail --- */
-.picked{font-size:24px;line-height:1.4;font-weight:600;margin:2px 0 4px}
+.picked{font-size:25px;line-height:1.4;font-weight:600;margin:2px 0 4px}
 .picked b{cursor:pointer;border-bottom:2px dotted rgba(255,255,255,.18);font-weight:600}
 .picked b:hover,.picked b.on{color:var(--acc);border-color:var(--acc)}
 .hint{color:var(--dim2);font-size:12px;margin:0 0 14px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.btn{
-  border:1px solid var(--line);background:var(--card2);color:var(--txt);
-  padding:13px 10px;border-radius:13px;font-size:14px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;transition:.15s
-}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--txt);padding:13px 10px;border-radius:13px;
+  font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  text-decoration:none;transition:.15s}
 .btn:hover{border-color:var(--acc);background:#212c44}
 .btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff;font-weight:600}
 .btn.wide{grid-column:1/-1}
+.btn.sm{padding:9px 12px;font-size:13px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 
-/* --- history --- */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+select,input[type=text]{background:var(--card2);border:1px solid var(--line);color:var(--txt);
+  border-radius:10px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+input[type=text]{flex:1;min-width:150px}
 .hist{display:flex;flex-wrap:wrap;gap:7px}
-.hist button{
-  background:var(--card2);border:1px solid var(--line);color:var(--dim);
-  padding:7px 11px;border-radius:20px;font-size:13px;cursor:pointer
-}
+.hist button{background:var(--card2);border:1px solid var(--line);color:var(--dim);
+  padding:7px 11px;border-radius:20px;font-size:13px;cursor:pointer}
 .hist button:hover{color:var(--txt);border-color:var(--acc)}
-
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-select,input[type=text]{
-  background:var(--card2);border:1px solid var(--line);color:var(--txt);
-  border-radius:10px;padding:10px 12px;font-size:14px;outline:none
-}
-input[type=text]{flex:1;min-width:160px}
-.err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#ffc9c9;font-size:14px;line-height:1.5}
+.err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#ffc9c9;font-size:14px;line-height:1.6}
+.ok{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.35);color:#c9ffd8;font-size:14px;line-height:1.6}
+.bar{height:6px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+details{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+summary{cursor:pointer;color:var(--dim);font-size:14px;font-weight:600}
+details p,details li{color:var(--dim);font-size:13.5px;line-height:1.7}
 .hide{display:none!important}
-footer{text-align:center;color:var(--dim2);font-size:11px;padding:26px 16px 0;line-height:1.7}
+footer{text-align:center;color:var(--dim2);font-size:11px;padding:24px 16px 0;line-height:1.7}
 </style>
 </head>
 <body>
@@ -108,32 +95,43 @@ footer{text-align:center;color:var(--dim2);font-size:11px;padding:26px 16px 0;li
 
   <header>
     <h1>🎙️ <span>Sesli İngilizce</span></h1>
-    <p class="sub">Konuş → “Şunu mu demek istediniz?” → telaffuzu dinle veya filmlerde izle</p>
+    <p class="sub">Konuş — nasıl söylersen söyle. 130.000 kelimelik sözlükten<br>en yakın 5 cümleyi bulur, telaffuzunu ve film sahnesini gösterir.</p>
   </header>
 
+  <div class="card" id="loading">
+    <h2>📚 Sözlük hazırlanıyor…</h2>
+    <div class="bar"><i id="loadBar"></i></div>
+  </div>
+
   <div class="micbox">
-    <button id="mic" class="mic" title="Konuşmak için bas">🎤</button>
+    <button id="mic" class="mic" disabled>🎤</button>
     <div class="levels" id="levels"></div>
-    <div class="status" id="status">Mikrofona bas ve İngilizce bir cümle söyle</div>
+    <div class="status" id="status">Sözlük yükleniyor…</div>
+    <div class="heard" id="heard"></div>
     <div class="row">
-      <select id="accent">
-        <option value="en-US">Amerikan İngilizcesi (US)</option>
-        <option value="en-GB">İngiliz İngilizcesi (UK)</option>
-        <option value="en-AU">Avustralya İngilizcesi (AU)</option>
+      <select id="ear">
+        <option value="tr-TR">👂 Türkçe kulak (önerilen)</option>
+        <option value="en-US">👂 İngilizce kulak (US)</option>
+        <option value="en-GB">👂 İngilizce kulak (UK)</option>
       </select>
-      <button class="btn" id="playMine" disabled>🎧 Kaydımı dinle</button>
+      <button class="btn sm" id="test">🎚️ Mikrofon testi</button>
+      <button class="btn sm" id="playMine" disabled>🎧 Kaydım</button>
+    </div>
+    <label class="row" style="color:var(--dim2);font-size:12.5px;gap:6px;cursor:pointer">
+      <input type="checkbox" id="rec"> sesimi de kaydet (karşılaştırmak için — algılamayı bozarsa kapat)
+    </label>
+    <div class="row" style="width:100%">
+      <input type="text" id="manual" placeholder="Ya da yaz: “vır ar yu from” / “where are you from”">
+      <button class="btn sm" id="manualGo">Bul</button>
     </div>
   </div>
 
   <div class="card err hide" id="err"></div>
+  <div class="card ok hide" id="info"></div>
 
   <div class="card hide" id="optsCard">
     <h2>🤔 Şunu mu demek istediniz?</h2>
     <div id="opts"></div>
-    <div class="row" style="margin-top:4px">
-      <input type="text" id="manual" placeholder="Hiçbiri değilse buraya yaz…">
-      <button class="btn" id="manualGo">Seç</button>
-    </div>
   </div>
 
   <div class="card hide" id="detail">
@@ -145,7 +143,7 @@ footer{text-align:center;color:var(--dim2);font-size:11px;padding:26px 16px 0;li
       <button class="btn" id="speakSlow">🐢 Yavaş dinle</button>
       <a class="btn" id="film" target="_blank" rel="noopener">🎬 Filmlerde izle</a>
       <a class="btn" id="youglish" target="_blank" rel="noopener">🗣️ YouGlish</a>
-      <button class="btn wide" id="compare">🎧 Kendi sesim ↔ 🔊 Doğrusu (karşılaştır)</button>
+      <button class="btn wide" id="compare">🎧 Kendi sesim ↔ 🔊 Doğrusu</button>
       <button class="btn wide" id="again">🎤 Tekrar söyle</button>
     </div>
   </div>
@@ -155,270 +153,609 @@ footer{text-align:center;color:var(--dim2);font-size:11px;padding:26px 16px 0;li
     <div class="hist" id="hist"></div>
   </div>
 
+  <details>
+    <summary>❓ Ses algılanmıyorsa / kelime eklemek istersen</summary>
+    <ul>
+      <li><b>Chrome veya Edge</b> kullan. Firefox ve masaüstü Safari konuşma tanımayı desteklemez.</li>
+      <li>Adres çubuğundaki 🔒 → <b>Mikrofon: İzin ver</b>. İzni yeni verdiysen sayfayı yenile.</li>
+      <li><b>🎚️ Mikrofon testi</b>'ne bas: çubuklar konuşurken yeşil oynuyorsa mikrofon çalışıyor demektir.</li>
+      <li>Windows'ta <b>Ayarlar → Gizlilik → Mikrofon</b> içinden tarayıcıya izin verilmiş olmalı; Zoom/Discord gibi bir uygulama mikrofonu tutuyorsa kapat.</li>
+      <li>Konuşma tanıma <b>internet</b> ister; VPN/kurum ağı engelliyorsa "network" hatası gelir.</li>
+      <li><b>Kelime eklemek:</b> uygulamada aşağıdaki kutuya yaz — anında sözlüğe girer (cihazına kaydedilir).
+        Kalıcı eklemek için <code>words.js</code> dosyasının sonuna her satıra bir kelime ekle, o kadar.</li>
+    </ul>
+    <div class="row" style="justify-content:flex-start">
+      <input type="text" id="addWord" placeholder="Sözlüğe kelime/kalıp ekle…">
+      <button class="btn sm" id="addGo">➕ Ekle</button>
+    </div>
+  </details>
+
   <footer>
-    Konuşma tanıma tarayıcı tabanlıdır (Chrome / Edge / Android Chrome önerilir).<br>
+    130.346 kelime · sesten en yakın eşleşme cihazında hesaplanır<br>
     🎬 PlayPhrase.me · 🗣️ YouGlish · 🔊 cihaz sesi
   </footer>
 </div>
 
+<script src="words.js"></script>
+<script src="bigrams.js"></script>
 <script>
-/* ---------------- kurulum ---------------- */
-const $ = id => document.getElementById(id);
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recog=null, listening=false, mediaRec=null, chunks=[], myAudioURL=null, stream=null, audioCtx=null, rafId=null;
-
-const els={mic:$('mic'),status:$('status'),err:$('err'),optsCard:$('optsCard'),opts:$('opts'),
-  detail:$('detail'),picked:$('picked'),hist:$('hist'),histCard:$('histCard'),levels:$('levels')};
-
-for(let i=0;i<7;i++) els.levels.appendChild(document.createElement('i'));
-const bars=[...els.levels.querySelectorAll('i')];
-
-function showErr(msg){ els.err.innerHTML=msg; els.err.classList.remove('hide'); }
-function clearErr(){ els.err.classList.add('hide'); }
-
-if(!SR){
-  showErr('⚠️ Bu tarayıcı konuşma tanımayı desteklemiyor.<br>Chrome, Edge veya Android Chrome ile aç. Yine de aşağıya cümle yazıp telaffuz/film özelliklerini kullanabilirsin.');
-  els.mic.disabled=true;
-  els.optsCard.classList.remove('hide');
-  els.opts.innerHTML='<p style="color:var(--dim);font-size:14px;margin:0 0 10px">Mikrofon yok — cümleyi yazarak dene:</p>';
+/* ============================================================
+   1) FONETİK KODLAMA
+   Hem İngilizce yazımı hem Türkçe-duyulmuş yazımı aynı ses
+   alfabesine çevirir:  A(ünlü) B C(ç) D F G H J K L M N P R S T V X(ş) Y Z
+   ============================================================ */
+const VOW='aeiou',VOWT='aeıioöuü';
+const isV=c=>!!c&&VOW.includes(c);        // dikkat: ''.includes → true, bu yüzden !!c şart
+const isVT=c=>!!c&&VOWT.includes(c);
+const isSoft=c=>!!c&&'eiy'.includes(c);   // c/g'yi inceltir: city, page
+/* kuralların tutmadığı sık kelimeler (W = th sesi) */
+const EXC={
+ i:'AY',"i'm":'AYM',"i'll":'AYL',"i've":'AYV',"i'd":'AYD',eye:'AY',my:'MAY',by:'BAY',bye:'BAY',
+ why:'VAY',buy:'BAY',guy:'GAY',high:'HAY',eight:'AYT',height:'HAYT',
+ one:'VAN',once:'VANS',two:'TA',who:'HA',whose:'HAS',
+ though:'WA',through:'TRA',thought:'WAT',enough:'ANAF',laugh:'LAF',half:'HAF',
+ could:'KAD',would:'VAD',should:'XAD',said:'SAD',says:'SAS',
+ people:'PAPAL',because:'BAKAS',do:'DA',does:'DAS',done:'DAN',
+ give:'GAV',gives:'GAVS',given:'GAVAN',live:'LAV',get:'GAT',gets:'GATS',getting:'GATANG',
+ girl:'GARL',girls:'GARLS',gift:'GAFT',again:'AGAN',against:'AGANST',begin:'BAGAN',
+ forget:'FARGAT',together:'TAGADAR',target:'TARGAT',
+ your:'YAR',you:'YA',are:'AR',were:'VAR',our:'AVR',hour:'AVR',
+ heart:'HART',word:'VARD',world:'VARLD',work:'VARK',sure:'XAR'
+};
+function enCode(w0){
+  const raw=w0.toLowerCase();
+  if(EXC[raw]) return EXC[raw];
+  const w=raw.replace(/[^a-z]/g,'');
+  if(!w) return '';
+  if(EXC[w]) return EXC[w];
+  let s='',i=0,seenV=false;const n=w.length;
+  if(/^(kn|gn|pn|ps)/.test(w)) i=1;
+  else if(w.startsWith('wr')){s='R';i=2;}
+  else if(w.startsWith('who')){s='H';i=2;}      // who, whose → H
+  else if(w.startsWith('wh')){s='V';i=2;}       // what, where, when → V/W sesi
+  else if(w[0]==='x'){s='S';i=1;}
+  for(;i<n;i++){
+    const c=w[i],nx=w[i+1]||'',nn=w[i+2]||'',pv=w[i-1]||'';
+    let o='';
+    /* uzun i / diftong: high, night, time, nice, find, child, die */
+    if(c==='i'&&nx==='g'&&nn==='h'){ o='AY'; i+=2; seenV=true; }
+    else if(c==='i'&&(w.slice(i)==='ind'||w.slice(i)==='ild')){ o='AY'; seenV=true; }
+    else if(c==='i'&&i+2===n-1&&!isV(nx)&&nx!=='e'&&w[n-1]==='e'){ o='AY'; seenV=true; }
+    else if(c==='i'&&i===n-2&&nx==='e'){ o='AY'; i++; seenV=true; }
+    else if(isV(c)){ o='A'; seenV=true; while(isV(w[i+1])) i++; }
+    else switch(c){
+      case 'b': o=(i===n-1&&pv==='m')?'':'B'; break;
+      case 'c': if(nx==='h'){o='C';i++;} else if(nx==='k'){o='K';i++;}
+                else if(isSoft(nx)) o='S'; else o='K'; break;
+      case 'd': if(nx==='g'&&isSoft(nn)){o='J';i+=2;} else o='D'; break;
+      case 'f': o='F'; break;
+      case 'g': if(nx==='h'){o=(i===0?'G':'');i++;}
+                else if(nx==='n'&&i+2>=n){o='N';i++;}
+                else if(nx==='u') o='G';                    // guess, guide → sert g
+                else if(isSoft(nx)) o='J'; else o='G'; break;
+      case 'h': o=isV(nx)?'H':''; break;
+      case 'j': o='J'; break;
+      case 'k': o=(pv==='c')?'':'K'; break;
+      case 'l': o='L'; break;
+      case 'm': o='M'; break;
+      case 'n': o='N'; break;
+      case 'p': if(nx==='h'){o='F';i++;} else o='P'; break;
+      case 'q': o='K'; if(nx==='u'){i++;o='KV';} break;
+      case 'r': o='R'; break;
+      case 's': if(nx==='h'){o='X';i++;}
+                else if(nx==='i'&&(nn==='o'||nn==='a')) o='X'; else o='S'; break;
+      case 't': if(nx==='h'){o='W';i++;}                     // W = th sesi (the, think)
+                else if(nx==='i'&&(nn==='o'||nn==='a')) o='X'; else o='T'; break;
+      case 'v': o='V'; break;
+      case 'w': o=(isV(nx)||isV(pv))?'V':''; break;          // know, how, new → …V
+      case 'x': o='KS'; break;
+      case 'y': o=isV(nx)?'Y':(seenV?'A':'AY'); break;       // my, why → AY ; very → A
+      case 'z': o='Z'; break;
+    }
+    s+=o;
+  }
+  s=s.replace(/(.)\1+/g,'$1');
+  if(s.length>2 && s.endsWith('A') && /[^aeiou]e$/.test(w)) s=s.slice(0,-1);
+  return s;
+}
+/* Türkçe okunuşla yazılmış metni aynı alfabeye çevirir */
+function trCode(w){
+  w=w.toLowerCase().replace(/[^a-zçğıöşü]/g,'');
+  if(!w) return '';
+  let s='';
+  for(let i=0;i<w.length;i++){
+    const c=w[i],nx=w[i+1]||'';
+    let o='';
+    if(isVT(c)){ o='A'; while(isVT(w[i+1])) i++; }
+    else switch(c){
+      case 'b':o='B';break; case 'c':o='J';break; case 'ç':o='C';break;
+      case 'd':o='D';break; case 'f':o='F';break; case 'g':o='G';break;
+      case 'ğ':o='';break;  case 'h':o='H';break; case 'j':o='J';break;
+      case 'k':o='K';break; case 'l':o='L';break; case 'm':o='M';break;
+      case 'n':o='N';break; case 'p':o='P';break; case 'q':o='K';break;
+      case 'r':o='R';break; case 's':o='S';break; case 'ş':o='X';break;
+      case 't':o='T';break; case 'v':o='V';break; case 'w':o='V';break;
+      case 'x':o='KS';break;
+      case 'y':o='Y';break;                 // Türkçe'de y hep ünsüz: ay, yu, vay
+      case 'z':o='Z';break;
+    }
+    s+=o;
+  }
+  return s.replace(/(.)\1+/g,'$1');
 }
 
-/* ---------------- benzer cümle üretici ----------------
-   Tarayıcı bazen 5'ten az alternatif döner; kulağa yakın gelen
-   varyantlarla listeyi 5'e tamamlıyoruz. */
-const CONF=[
-  ['their','there'],['there','they\'re'],['they\'re','their'],['to','two'],['two','too'],['too','to'],
-  ['your','you\'re'],['you\'re','your'],['its','it\'s'],['it\'s','its'],['then','than'],['than','then'],
-  ['a','the'],['the','a'],['is','are'],['are','is'],['was','were'],['were','was'],['want','won\'t'],
-  ['can','can\'t'],['have','half'],['live','leave'],['work','walk'],['think','thing'],['thing','think'],
-  ['very','berry'],['week','weak'],['see','sea'],['no','know'],['know','no'],['hear','here'],['here','hear'],
-  ['buy','by'],['for','four'],['one','won'],['write','right'],['right','write'],['some','sum'],
-  ['bought','brought'],['walk','work'],['ship','sheep'],['sheep','ship'],['full','fool'],['bad','bed'],
-  ['bed','bad'],['man','men'],['men','man'],['send','sent'],['sent','send'],['lose','loose'],['I','eye'],
-  ['do','due'],['make','made'],['made','make'],['go','goes'],['get','got'],['got','get'],['am','I\'m']
-];
-function variants(text,need){
-  const out=[], words=text.split(/\s+/);
-  for(const [a,b] of CONF){
-    if(out.length>=need) break;
-    let hit=false;
-    const nw=words.map(w=>{
-      const bare=w.replace(/[^A-Za-z']/g,''), punc=w.slice(bare.length);
-      if(!hit && bare.toLowerCase()===a){
-        hit=true;
-        const rep = bare[0]===bare[0].toUpperCase() ? b[0].toUpperCase()+b.slice(1) : b;
-        return rep+punc;
-      }
-      return w;
-    });
-    if(hit) out.push(nw.join(' '));
+/* ============================================================
+   2) AĞIRLIKLI DÜZENLEME MESAFESİ (karışan sesler ucuz)
+   ============================================================ */
+const SUB={};
+[['S','Z',.15],['T','D',.3],['K','G',.3],['P','B',.3],['F','V',.3],['V','B',.45],
+ ['C','X',.3],['C','J',.3],['X','J',.3],['S','X',.45],['T','S',.5],['T','F',.6],
+ ['M','N',.4],['R','L',.5],['N','L',.6],['Y','J',.5],['H','K',.6],['G','J',.45],
+ ['A','H',.6],['A','Y',.5],['K','C',.5],['S','C',.5],
+ /* W = th sesi: Türkçe konuşan t/d/s/z olarak söyler */
+ ['W','D',.15],['W','T',.2],['W','S',.35],['W','Z',.35],['W','F',.5],['W','V',.6]
+].forEach(([a,b,c])=>{SUB[a+b]=c;SUB[b+a]=c;});
+function sub(a,b){ return a===b?0:(SUB[a+b]!==undefined?SUB[a+b]:1); }
+function gap(a){ return a==='A'?.35:a==='H'?.35:a==='Y'?.6:1; }
+
+const R0=new Float32Array(64),R1=new Float32Array(64),R2=new Float32Array(64);
+function dist(a,b,cut){
+  const n=a.length,m=b.length;
+  if(!n){ let s=0; for(const ch of b) s+=gap(ch); return s; }
+  if(!m){ let s=0; for(const ch of a) s+=gap(ch); return s; }
+  if(m>62||n>62) return cut+1;
+  let pp=R0,prev=R1,cur=R2;                       // pp: i-2, prev: i-1, cur: i
+  prev[0]=0; for(let j=1;j<=m;j++) prev[j]=prev[j-1]+gap(b[j-1]);
+  for(let i=1;i<=n;i++){
+    cur[0]=prev[0]+gap(a[i-1]);
+    let best=cur[0];
+    for(let j=1;j<=m;j++){
+      let v=prev[j-1]+sub(a[i-1],b[j-1]);
+      const d=prev[j]+gap(a[i-1]); if(d<v) v=d;
+      const ins=cur[j-1]+gap(b[j-1]); if(ins<v) v=ins;
+      if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]){ const t=pp[j-2]+.4; if(t<v) v=t; }
+      cur[j]=v; if(v<best) best=v;
+    }
+    if(best>cut) return cut+1;
+    const t=pp; pp=prev; prev=cur; cur=t;         // 3 tampon döner, üzerine yazılmaz
+  }
+  return prev[m];
+}
+
+/* ============================================================
+   3) SÖZLÜK İNDEKSİ
+   ============================================================ */
+let WORDS=[],CODES=[],byLen=[],exact=new Map(),wordSet=new Set(),ready=false;
+const $=id=>document.getElementById(id);
+
+let BI=new Map(),MASK=null;
+const TIER=45000;                       // ilk tur: en sık 45.000 kelime
+
+/* Hızlı eleme: her kodun hangi sesleri içerdiğini bit maskesinde tut.
+   Sorgudaki bir ses (ve karışabildikleri) adayda hiç yoksa, DP'ye hiç girmeden ele. */
+const SYM='ABCDFGHJKLMNPRSTVWXYZ',BIT={};
+for(let i=0;i<SYM.length;i++) BIT[SYM[i]]=1<<i;
+const CONFM={};
+for(const s of SYM){ let m=BIT[s]; for(const t of SYM) if(t!==s&&sub(s,t)<1) m|=BIT[t]; CONFM[s]=m; }
+function maskOf(code){ let m=0; for(let i=0;i<code.length;i++) m|=BIT[code[i]]||0; return m; }
+function qMasks(code){
+  const seen={},out=[];
+  for(let i=0;i<code.length;i++){
+    const c=code[i];
+    if(c==='A'||c==='H'||c==='Y'||seen[c]) continue;   // bunları atlamak ucuz
+    seen[c]=1; out.push(CONFM[c]||0);
   }
   return out;
 }
 
-/* ---------------- konuşma tanıma ---------------- */
-function startRec(){
-  if(!SR || listening) return;
-  clearErr();
-  els.optsCard.classList.add('hide');
-  els.detail.classList.add('hide');
+function buildIndex(done){
+  WORDS=(window.WORDS||'').split('\n').filter(Boolean);
+  try{ JSON.parse(localStorage.getItem('si_words')||'[]').forEach(w=>WORDS.push(w)); }catch(_){}
+  CODES=new Array(WORDS.length);
+  MASK=new Int32Array(WORDS.length);
+  let i=0;const N=WORDS.length,CH=8000;
+  (function step(){
+    const end=Math.min(i+CH,N);
+    for(;i<end;i++){
+      const c=enCode(WORDS[i]);
+      CODES[i]=c; MASK[i]=maskOf(c);
+      const L=c.length;
+      (byLen[L]||(byLen[L]=[])).push(i);
+      if(!exact.has(c)) exact.set(c,i);
+      wordSet.add(WORDS[i]);
+    }
+    $('loadBar').style.width=Math.round(i/N*92)+'%';
+    if(i<N) setTimeout(step,0);
+    else{
+      const bl=(window.BIGRAMS||'').split('\n'),M=bl.length;
+      for(let j=0;j<M;j++){
+        const l=bl[j]; if(!l) continue;
+        const w=1-j/M;
+        if(!BI.has(l)) BI.set(l,w);
+        if(l.indexOf("'")>=0){                    // "don't know" → "dont know" da eşleşsin
+          const s=l.replace(/'/g,'');
+          if(!BI.has(s)) BI.set(s,w);
+        }
+      }
+      $('loadBar').style.width='100%';
+      done(N);
+    }
+  })();
+}
+/* ikili kelime bonusu: "where are" gibi doğal ikililer öne çıkar */
+function bonus(a,b){
+  if(!a) return 0;
+  const w=BI.get(a+' '+b);
+  return w===undefined?0:.18+.32*w;
+}
 
+/* bir parçaya en yakın k kelime — önce sık kelimeler, gerekirse tüm sözlük */
+function scan(code,k,from,to,out){
+  const cut=Math.max(1.1,code.length*.62);
+  const lo=Math.max(1,code.length-2),hi=code.length+2;
+  let worst=out.length===k?Math.min(cut,out[k-1].score-.16):cut;
+  const qm=qMasks(code),QN=qm.length;
+  for(let L=lo;L<=hi;L++){
+    const b=byLen[L]; if(!b) continue;
+    for(let x=0;x<b.length;x++){
+      const idx=b[x];
+      if(idx<from) continue;
+      if(idx>=to) break;                       // kova artan sırada
+      const wm=MASK[idx];
+      let miss=0;
+      for(let z=0;z<QN;z++) if((wm&qm[z])===0&&++miss>worst) break;
+      if(miss>worst) continue;                 // eksik her ses en az 1 birim maliyet
+      const d=dist(code,CODES[idx],worst);
+      if(d>worst) continue;
+      const score=d+Math.log10(idx+10)*.16;    // sık kullanılan kelime öne
+      if(out.length<k){ out.push({i:idx,d,score}); out.sort((p,q)=>p.score-q.score); }
+      else if(score<out[k-1].score){ out[k-1]={i:idx,d,score}; out.sort((p,q)=>p.score-q.score); }
+      // skor = mesafe + en az 0.16 sıklık cezası → mesafe eşiği güvenle daraltılır
+      if(out.length===k) worst=Math.min(worst,out[k-1].score-.16);
+    }
+  }
+  return out;
+}
+function nearest(code,k,deep){
+  if(!code) return [];
+  const out=scan(code,k,0,TIER,[]);
+  const norm=out.length?out[0].d/Math.max(2,code.length):9;
+  // yakın eşleşme yoksa tüm sözlüğe bak (birleştirilmiş parçalarda gereksiz, atlanır)
+  if(deep&&norm>.22) scan(code,k,TIER,WORDS.length,out);
+  return out;
+}
+
+/* ============================================================
+   4) CÜMLE ÇÖZÜMLEME  (kelime sınırlarını da düzeltir)
+   ============================================================ */
+const TRCH=/[çğıöşü]/;
+function codesOf(tok){
+  const b=trCode(tok);
+  if(TRCH.test(tok)) return [b];        // Türkçe harf varsa İngilizce kodu anlamsız olur
+  const a=enCode(tok);
+  return a===b?[a]:[a,b];
+}
+const segCache=new Map();
+function segMatches(tok,k,deep){
+  const ck=tok+'|'+k+'|'+(deep?1:0);
+  const hit=segCache.get(ck); if(hit) return hit;
+  let best=[];
+  for(const c of codesOf(tok)){
+    for(const m of nearest(c,k,deep)){
+      const ex=best.find(o=>o.i===m.i);
+      if(!ex) best.push(m); else if(m.score<ex.score){ ex.score=m.score; ex.d=m.d; }
+    }
+  }
+  best.sort((p,q)=>p.score-q.score);
+  // n = normalize edilmiş ses mesafesi + sıklık cezası (nadir kelime kolay kazanmasın)
+  const res=best.slice(0,k).map(m=>{
+    const p=m.d/Math.max(2,CODES[m.i].length);       // saf ses uzaklığı (rozet için)
+    return {w:WORDS[m.i],d:m.d,p,n:p+Math.log10(m.i+10)*.085};
+  });
+  if(segCache.size>800) segCache.clear();
+  segCache.set(ck,res);
+  return res;
+}
+
+function analyze(text){
+  const toks=text.toLowerCase().replace(/[^a-zçğıöşü'\s]/g,' ').split(/\s+/).filter(Boolean).slice(0,14);
+  if(!toks.length) return [];
+  const n=toks.length;
+  const cell={};                       // i|span -> adaylar
+  for(let i=0;i<n;i++){
+    for(let sp=1;sp<=2&&i+sp<=n;sp++){
+      if(sp===2 && toks.slice(i,i+2).join('').length>13) continue;
+      cell[i+'|'+sp]=segMatches(toks.slice(i,i+sp).join(''),6,sp===1);
+    }
+  }
+  /* Işın aramalı Viterbi: hem kelime sınırını hem kelime seçimini
+     ses mesafesi + ikili kelime bonusuyla birlikte seçer. */
+  const H=new Array(n+1); H[0]=[{ws:[],cost:0,pd:0,last:''}];
+  const BEAM=14;
+  for(let i=0;i<n;i++){
+    if(!H[i]||!H[i].length) continue;
+    H[i].sort((a,b)=>a.cost-b.cost); H[i]=H[i].slice(0,BEAM);
+    for(let sp=1;sp<=2&&i+sp<=n;sp++){
+      const ms=cell[i+'|'+sp]; if(!ms||!ms.length) continue;
+      for(const h of H[i]) for(const m of ms){
+        const c=h.cost+m.n+(sp===2?.12:0)-bonus(h.last,m.w);
+        (H[i+sp]||(H[i+sp]=[])).push({ws:h.ws.concat(m.w),cost:c,pd:h.pd+m.p,last:m.w});
+      }
+    }
+  }
+  let fin=H[n]||[];
+  if(!fin.length) return [{text:toks.join(' '),fit:5}];
+  fin.sort((a,b)=>a.cost-b.cost);
+  const seen=new Set(),cands=[];
+  for(const h of fin){
+    const t=h.ws.join(' ');
+    if(seen.has(t)) continue;
+    seen.add(t); cands.push(h);
+    if(cands.length===5) break;
+  }
+  return cands.map(c=>({
+    text:c.ws.join(' ').replace(/^./,m=>m.toUpperCase()),
+    fit:Math.max(10,Math.min(100,Math.round(100-(c.pd/c.ws.length)*260)))
+  }));
+}
+
+/* ============================================================
+   5) KONUŞMA TANIMA
+   ============================================================ */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null,want=false,heardBuf='',gotAny=false,lastRaw=[],restarts=0;
+let stream=null,mediaRec=null,chunks=[],myURL=null,audioCtx=null,raf=null,testing=false;
+
+const levels=$('levels'); for(let i=0;i<9;i++) levels.appendChild(document.createElement('i'));
+const bars=[...levels.querySelectorAll('i')];
+const showErr=h=>{$('err').innerHTML=h;$('err').classList.remove('hide');};
+const clrErr=()=>$('err').classList.add('hide');
+const showInfo=h=>{$('info').innerHTML=h;$('info').classList.remove('hide');};
+
+function start(){
+  if(!ready||want) return;
+  if(!SR){ showErr('⚠️ Bu tarayıcı konuşma tanımayı desteklemiyor. <b>Chrome</b> veya <b>Edge</b> kullan — ya da aşağıdaki kutuya yazarak dene.'); return; }
+  clrErr(); $('info').classList.add('hide');
+  $('optsCard').classList.add('hide'); $('detail').classList.add('hide');
+  heardBuf=''; gotAny=false; $('heard').textContent='';
+  want=true; restarts=0;
+  launch();
+  // Kendi sesini kaydetmek ikinci bir mikrofon akışı açar; bazı cihazlarda
+  // tanımayı sağır eder. Bu yüzden varsayılan kapalı, isteğe bağlı.
+  if($('rec').checked) meter(true);
+}
+function launch(){
   recog=new SR();
-  recog.lang=$('accent').value;
+  recog.lang=$('ear').value;
   recog.maxAlternatives=5;
   recog.interimResults=true;
-  recog.continuous=false;
-
+  recog.continuous=true;
   recog.onstart=()=>{
-    listening=true;
-    els.mic.classList.add('rec'); els.mic.textContent='⏹';
-    els.status.textContent='🔴 Dinliyorum… konuş, bitince tekrar bas';
-    els.status.classList.add('live');
+    $('mic').classList.add('rec'); $('mic').textContent='⏹';
+    $('status').className='status live';
+    $('status').textContent='🔴 Dinliyorum… konuşmayı bitirince tekrar bas';
   };
   recog.onresult=e=>{
-    const res=e.results[e.results.length-1];
-    if(!res.isFinal){
-      els.status.textContent='… '+res[0].transcript;
-      return;
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal){ heardBuf=(heardBuf+' '+r[0].transcript).trim(); gotAny=true; }
+      else interim+=r[0].transcript;
     }
-    const alts=[];
-    for(let i=0;i<res.length;i++){
-      const t=res[i].transcript.trim();
-      if(t && !alts.some(a=>a.text.toLowerCase()===t.toLowerCase()))
-        alts.push({text:t, conf:res[i].confidence, real:true});
-    }
-    if(!alts.length){ els.status.textContent='Ses anlaşılamadı, tekrar dene 🙂'; return; }
-    for(const v of variants(alts[0].text, 12)){
-      if(alts.length>=5) break;
-      if(!alts.some(a=>a.text.toLowerCase()===v.toLowerCase())) alts.push({text:v,real:false});
-    }
-    renderOpts(alts.slice(0,5));
+    const shown=(heardBuf+' '+interim).trim();
+    if(shown) $('heard').textContent='duyduğum: “'+shown+'”';
+    if(heardBuf){ lastRaw=$('ear').value.startsWith('en')?lastAlts(e):[]; render(analyze(heardBuf),lastRaw); }
   };
   recog.onerror=e=>{
-    const m={'no-speech':'Ses algılanmadı, biraz daha yüksek sesle dene.',
-      'not-allowed':'Mikrofon izni verilmedi. Adres çubuğundaki 🔒 simgesinden mikrofona izin ver.',
-      'audio-capture':'Mikrofon bulunamadı.',
-      'network':'Ağ hatası — konuşma tanıma internet gerektirir.'}[e.error];
+    const M={
+      'no-speech':'Ses gelmedi. <b>🎚️ Mikrofon testi</b>ne basıp çubukların oynadığını kontrol et.',
+      'not-allowed':'Mikrofon izni yok. Adres çubuğundaki 🔒 → Mikrofon → <b>İzin ver</b>, sonra sayfayı yenile.',
+      'service-not-allowed':'Tarayıcı konuşma servisini engelledi. Chrome/Edge kullan ve sayfayı yenile.',
+      'audio-capture':'Mikrofon bulunamadı. Başka uygulama mikrofonu tutuyor olabilir.',
+      'network':'Ağ hatası — konuşma tanıma internet ister (VPN/kurum ağı engelliyor olabilir).',
+      'aborted':''
+    };
+    const m=M[e.error]!==undefined?M[e.error]:('Hata: '+e.error);
+    if(e.error==='no-speech'){ return; }          // sürekli modda normal, yeniden başlar
     if(m) showErr('⚠️ '+m);
+    if(e.error==='not-allowed'||e.error==='service-not-allowed') want=false;
   };
-  recog.onend=()=>{ stopAll(); };
-
-  try{ recog.start(); }catch(_){}
-  startMicRecord();
+  recog.onend=()=>{
+    // sürekli mod tarayıcıda kendiliğinden kapanır; kullanıcı durdurmadıysa geri başlat
+    if(want&&(gotAny||++restarts<8)){ setTimeout(()=>{ if(want){ try{recog.start()}catch(_){ } } },250); return; }
+    want=false; finish();
+  };
+  try{ recog.start(); }catch(_){ }
+}
+function stop(){ want=false; if(recog){ try{recog.stop()}catch(_){ } } finish(); }
+function finish(){
+  $('mic').classList.remove('rec'); $('mic').textContent='🎤';
+  $('status').className='status';
+  meter(false);
+  if(mediaRec&&mediaRec.state==='recording'){ try{mediaRec.stop()}catch(_){ } }
+  if(heardBuf){ $('status').textContent='Bir seçenek seç 👇'; render(analyze(heardBuf),lastRaw); }
+  else if(!gotAny&&$('err').classList.contains('hide')){
+    $('status').textContent='Hiç ses yakalanamadı.';
+    showErr('⚠️ Ses yakalanamadı. Sırayla dene:<br>1) <b>🎚️ Mikrofon testi</b> — çubuklar oynuyor mu?<br>2) Adres çubuğunda 🔒 → Mikrofon <b>İzin ver</b> → sayfayı yenile.<br>3) <b>Chrome</b> veya <b>Edge</b> ile aç (Firefox/masaüstü Safari desteklemiyor).<br>4) Yine olmazsa aşağıdaki kutuya <b>duyduğun gibi yaz</b> — “vır ar yu from” bile yeter.');
+  }
+}
+function lastAlts(e){
+  const out=[];
+  for(let i=e.results.length-1;i>=0;i--){
+    const r=e.results[i];
+    if(!r.isFinal) continue;
+    for(let a=0;a<r.length;a++){ const t=r[a].transcript.trim(); if(t) out.push(t); }
+    break;
+  }
+  return out;
 }
 
-function stopRecog(){ if(recog){ try{recog.stop()}catch(_){} } }
-
-function stopAll(){
-  listening=false;
-  els.mic.classList.remove('rec'); els.mic.textContent='🎤';
-  els.status.classList.remove('live');
-  if(!els.optsCard.classList.contains('hide')) els.status.textContent='Bir seçenek seç 👇';
-  else if(!els.err.classList.contains('hide')) els.status.textContent='Mikrofona bas ve İngilizce bir cümle söyle';
-  if(mediaRec && mediaRec.state==='recording'){ try{mediaRec.stop()}catch(_){} }
-  if(rafId) cancelAnimationFrame(rafId);
-  bars.forEach(b=>b.style.height='4px');
-  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
-}
-
-/* ---------------- kendi sesini kaydet + seviye çubukları ---------------- */
-async function startMicRecord(){
+/* mikrofon seviyesi + kendi sesini kaydetme */
+async function meter(on){
+  if(!on){
+    if(raf) cancelAnimationFrame(raf); raf=null;
+    bars.forEach(b=>b.style.height='4px'); levels.classList.remove('on');
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+    return;
+  }
   if(!navigator.mediaDevices?.getUserMedia) return;
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    levels.classList.add('on');
     chunks=[];
-    mediaRec=new MediaRecorder(stream);
-    mediaRec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
-    mediaRec.onstop=()=>{
-      if(!chunks.length) return;
-      if(myAudioURL) URL.revokeObjectURL(myAudioURL);
-      myAudioURL=URL.createObjectURL(new Blob(chunks,{type:mediaRec.mimeType}));
-      $('playMine').disabled=false;
-    };
-    mediaRec.start();
-
+    try{
+      mediaRec=new MediaRecorder(stream);
+      mediaRec.ondataavailable=ev=>{ if(ev.data.size) chunks.push(ev.data); };
+      mediaRec.onstop=()=>{ if(chunks.length){ if(myURL) URL.revokeObjectURL(myURL);
+        myURL=URL.createObjectURL(new Blob(chunks,{type:mediaRec.mimeType})); $('playMine').disabled=false; } };
+      mediaRec.start();
+    }catch(_){ }
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    const src=audioCtx.createMediaStreamSource(stream);
+    if(audioCtx.state==='suspended') audioCtx.resume();
     const an=audioCtx.createAnalyser(); an.fftSize=64;
-    src.connect(an);
+    audioCtx.createMediaStreamSource(stream).connect(an);
     const data=new Uint8Array(an.frequencyBinCount);
+    let peak=0;
     (function loop(){
       an.getByteFrequencyData(data);
-      bars.forEach((b,i)=>{ b.style.height=Math.max(4,(data[i*2]/255)*26)+'px'; });
-      rafId=requestAnimationFrame(loop);
+      let mx=0;
+      bars.forEach((b,i)=>{ const v=data[i*2]||0; if(v>mx) mx=v; b.style.height=Math.max(4,v/255*28)+'px'; });
+      if(mx>peak) peak=mx;
+      if(testing) $('status').textContent = peak>18
+        ? '✅ Mikrofon çalışıyor (seviye '+Math.round(peak/255*100)+'%). Kapatmak için tekrar bas.'
+        : '🎚️ Konuş bakalım… çubuklar hiç oynamıyorsa mikrofon sessiz.';
+      raf=requestAnimationFrame(loop);
     })();
-  }catch(_){ /* kayıt opsiyonel */ }
+  }catch(err){
+    showErr('⚠️ Mikrofona erişilemedi ('+err.name+'). Adres çubuğundaki 🔒 → Mikrofon → <b>İzin ver</b> ve sayfayı yenile.');
+  }
 }
 
-$('playMine').onclick=()=>{ if(myAudioURL) new Audio(myAudioURL).play(); };
-
-/* ---------------- seçenekler ---------------- */
-function renderOpts(alts){
-  els.opts.innerHTML='';
-  alts.forEach((a,i)=>{
-    const b=document.createElement('button');
-    b.className='opt';
-    const conf = a.real && a.conf ? Math.round(a.conf*100)+'%' : '';
-    b.innerHTML=`<span class="n">${i+1}</span><span class="t"></span>`+
-      (i===0&&a.real?`<span class="badge best">en olası${conf?' · '+conf:''}</span>`
-        : a.real?`<span class="badge">alternatif${conf?' · '+conf:''}</span>`
-        : `<span class="badge sim">benzer ses</span>`);
-    b.querySelector('.t').textContent=a.text;
-    b.onclick=()=>pick(a.text);
-    els.opts.appendChild(b);
+/* ============================================================
+   6) ARAYÜZ
+   ============================================================ */
+/* ham tanıma sonucu ancak tüm kelimeleri sözlükte varsa "tanınan" sayılır */
+function realEnglish(t){
+  if(!/^[A-Za-z' ]+$/.test(t)) return false;
+  return t.toLowerCase().split(/\s+/).every(w=>wordSet.has(w));
+}
+function render(cands,rawAlts){
+  const list=[];
+  rawAlts.forEach(t=>{ if(realEnglish(t)) list.push({text:t.replace(/^./,m=>m.toUpperCase()),fit:null,raw:true}); });
+  cands.forEach(c=>{ if(!list.some(x=>x.text.toLowerCase()===c.text.toLowerCase())) list.push(c); });
+  const five=list.slice(0,5);
+  if(!five.length) return;
+  const box=$('opts'); box.innerHTML='';
+  five.forEach((c,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    const cls=c.raw?'best':c.fit>=70?'mid':'low';
+    const lab=c.raw?'tanınan':(c.fit>=70?'%'+c.fit+' uyum':'%'+c.fit+' yakın');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="badge '+cls+'">'+lab+'</span>';
+    b.querySelector('.t').textContent=c.text;
+    b.onclick=()=>pick(c.text);
+    box.appendChild(b);
   });
-  els.optsCard.classList.remove('hide');
-  els.optsCard.scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('optsCard').classList.remove('hide');
 }
 
-/* ---------------- seçilen cümle ---------------- */
 let current='';
 function pick(text){
   current=text;
-  els.picked.innerHTML='';
+  const p=$('picked'); p.innerHTML='';
   text.split(/(\s+)/).forEach(part=>{
-    if(!part.trim()){ els.picked.appendChild(document.createTextNode(part)); return; }
-    const w=document.createElement('b');
-    w.textContent=part;
-    w.onclick=()=>{ speak(part.replace(/[^A-Za-z'’-]/g,''),1); w.classList.add('on'); setTimeout(()=>w.classList.remove('on'),600); };
-    els.picked.appendChild(w);
+    if(!part.trim()){ p.appendChild(document.createTextNode(part)); return; }
+    const w=document.createElement('b'); w.textContent=part;
+    w.onclick=()=>{ speak(part.replace(/[^A-Za-z'-]/g,''),1); w.classList.add('on'); setTimeout(()=>w.classList.remove('on'),600); };
+    p.appendChild(w);
   });
   const q=encodeURIComponent(text.replace(/[.?!,]+$/,''));
   $('film').href='https://www.playphrase.me/#/search?q='+q;
-  $('youglish').href='https://youglish.com/pronounce/'+q+'/english';
-  els.detail.classList.remove('hide');
-  els.status.textContent='Telaffuzu dinle veya filmlerde izle 🎬';
-  els.detail.scrollIntoView({behavior:'smooth',block:'nearest'});
-  addHist(text);
-  speak(text,1);
+  $('youglish').href='https://youglish.com/pronounce/'+q+'/'+($('ear').value==='en-GB'?'uk':'us');
+  $('detail').classList.remove('hide');
+  $('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+  addHist(text); speak(text,1);
 }
 
-/* ---------------- konuşma sentezi ---------------- */
 let voices=[];
-function loadVoices(){ voices=speechSynthesis.getVoices()||[]; }
-loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
-
-function pickVoice(lang){
-  const l=lang.toLowerCase();
-  return voices.find(v=>v.lang.toLowerCase()===l && /google|natural|premium|siri/i.test(v.name))
-      || voices.find(v=>v.lang.toLowerCase()===l)
-      || voices.find(v=>v.lang.toLowerCase().startsWith('en'));
-}
-function speak(text,rate){
-  if(!text || !window.speechSynthesis) return;
+const loadV=()=>voices=speechSynthesis.getVoices()||[];
+loadV(); if(window.speechSynthesis) speechSynthesis.onvoiceschanged=loadV;
+function speak(t,rate){
+  if(!t||!window.speechSynthesis) return;
+  const lang=$('ear').value.startsWith('en')?$('ear').value:'en-US';
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=$('accent').value; u.rate=rate; u.pitch=1;
-  const v=pickVoice(u.lang); if(v) u.voice=v;
+  const u=new SpeechSynthesisUtterance(t); u.lang=lang; u.rate=rate;
+  const v=voices.find(v=>v.lang.replace('_','-')===lang&&/google|natural|premium/i.test(v.name))
+       ||voices.find(v=>v.lang.replace('_','-')===lang)
+       ||voices.find(v=>v.lang.toLowerCase().startsWith('en'));
+  if(v) u.voice=v;
   speechSynthesis.speak(u);
-  return u;
 }
 $('speak').onclick=()=>speak(current,1);
-$('speakSlow').onclick=()=>speak(current,.62);
-$('again').onclick=()=>startRec();
+$('speakSlow').onclick=()=>speak(current,.6);
+$('again').onclick=()=>start();
 $('compare').onclick=()=>{
-  if(!myAudioURL){ speak(current,1); return; }
-  els.status.textContent='🎧 Önce senin sesin…';
-  const a=new Audio(myAudioURL);
-  a.onended=()=>{ els.status.textContent='🔊 Şimdi doğru telaffuz…'; setTimeout(()=>speak(current,1),350); };
+  if(!myURL){ speak(current,1); return; }
+  $('status').textContent='🎧 Önce senin sesin…';
+  const a=new Audio(myURL);
+  a.onended=()=>{ $('status').textContent='🔊 Şimdi doğru telaffuz…'; setTimeout(()=>speak(current,1),300); };
   a.play();
 };
+$('playMine').onclick=()=>{ if(myURL) new Audio(myURL).play(); };
 
-/* ---------------- elle yazma ---------------- */
-$('manualGo').onclick=()=>{
-  const t=$('manual').value.trim();
-  if(t){ pick(t); $('manual').value=''; }
+$('mic').onclick=()=>{ if(testing){ testing=false; meter(false); } want?stop():start(); };
+$('test').onclick=()=>{
+  if(want) stop();
+  testing=!testing;
+  if(testing){ clrErr(); $('status').textContent='🎚️ Konuş bakalım…'; meter(true); $('test').textContent='⏹ Testi bitir'; }
+  else { meter(false); $('status').textContent='Mikrofona bas ve konuş'; $('test').textContent='🎚️ Mikrofon testi'; }
 };
-$('manual').addEventListener('keydown',e=>{ if(e.key==='Enter') $('manualGo').click(); });
+function runManual(){
+  const t=$('manual').value.trim(); if(!t||!ready) return;
+  $('heard').textContent='yazdığın: “'+t+'”';
+  render(analyze(t),/^[A-Za-z' ]+$/.test(t)?[t]:[]);
+  $('status').textContent='Bir seçenek seç 👇';
+  $('optsCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('manualGo').onclick=runManual;
+$('manual').addEventListener('keydown',e=>{ if(e.key==='Enter') runManual(); });
 
-/* ---------------- geçmiş ---------------- */
+$('addGo').onclick=()=>{
+  const w=$('addWord').value.trim().toLowerCase(); if(!w) return;
+  let list=[]; try{ list=JSON.parse(localStorage.getItem('si_words')||'[]'); }catch(_){}
+  if(!list.includes(w)){
+    list.push(w); localStorage.setItem('si_words',JSON.stringify(list));
+    const idx=WORDS.push(w)-1, c=enCode(w);
+    CODES[idx]=c; (byLen[c.length]||(byLen[c.length]=[])).push(idx);
+    if(!exact.has(c)) exact.set(c,idx);
+  }
+  $('addWord').value=''; showInfo('✅ “'+w+'” sözlüğe eklendi. Toplam '+WORDS.length.toLocaleString('tr')+' kelime.');
+};
+
 function getHist(){ try{ return JSON.parse(localStorage.getItem('si_hist')||'[]'); }catch(_){ return []; } }
 function addHist(t){
   let h=getHist().filter(x=>x.toLowerCase()!==t.toLowerCase());
-  h.unshift(t); h=h.slice(0,20);
-  localStorage.setItem('si_hist',JSON.stringify(h));
-  renderHist();
+  h.unshift(t); localStorage.setItem('si_hist',JSON.stringify(h.slice(0,20))); renderHist();
 }
 function renderHist(){
-  const h=getHist();
-  if(!h.length){ els.histCard.classList.add('hide'); return; }
-  els.histCard.classList.remove('hide');
-  els.hist.innerHTML='';
-  h.forEach(t=>{
-    const b=document.createElement('button');
-    b.textContent=t.length>34?t.slice(0,32)+'…':t;
-    b.title=t; b.onclick=()=>pick(t);
-    els.hist.appendChild(b);
-  });
+  const h=getHist(); if(!h.length){ $('histCard').classList.add('hide'); return; }
+  $('histCard').classList.remove('hide');
+  const box=$('hist'); box.innerHTML='';
+  h.forEach(t=>{ const b=document.createElement('button');
+    b.textContent=t.length>34?t.slice(0,32)+'…':t; b.title=t; b.onclick=()=>pick(t); box.appendChild(b); });
 }
 renderHist();
 
-/* ---------------- mikrofon düğmesi ---------------- */
-els.mic.onclick=()=>{ listening ? stopRecog() : startRec(); };
 document.addEventListener('keydown',e=>{
-  if(e.code==='Space' && e.target.tagName!=='INPUT'){ e.preventDefault(); els.mic.click(); }
+  if(e.code==='Space'&&e.target.tagName!=='INPUT'){ e.preventDefault(); $('mic').click(); }
 });
-$('accent').onchange=()=>{ if(current){ $('youglish').href='https://youglish.com/pronounce/'+encodeURIComponent(current)+'/'+($('accent').value==='en-GB'?'uk':'us'); } };
+
+buildIndex(n=>{
+  ready=true;
+  $('loading').classList.add('hide');
+  $('mic').disabled=false;
+  $('status').textContent='Mikrofona bas ve konuş — İngilizceyi bozsan da olur 🙂';
+  if(!SR) showErr('⚠️ Bu tarayıcı konuşma tanımayı desteklemiyor (Chrome/Edge gerekir). Yine de aşağıdaki kutuya <b>duyduğun gibi yazarak</b> her şeyi kullanabilirsin.');
+});
 </script>
 </body>
 </html>
